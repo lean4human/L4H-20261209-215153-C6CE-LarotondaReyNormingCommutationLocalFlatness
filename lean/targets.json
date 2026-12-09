@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215153-C6CE-LarotondaReyNormingCommutationLocalFlatness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $F$ be an Ad-invariant Finsler norm on the real vector space $\\mathfrak u_n=\\{Y\\in M_n(\\mathbb C):Y^*=-Y\\}$. For $V,X\\in\\mathfrak u_n$, write an orthogonal spectral decomposition $V=i\\sum_j v_jP_j$ with distinct real $v_j$. Put\n\n$$X_C=\\sum_{j\\ne k}P_jXP_k,\\qquad [X,V]=XV-VX.$$\n\nA skew-Hermitian matrix $N$ is norming for $V$ if its trace functional $\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$ has dual norm one and $\\varphi_N(V)=F(V)$. Suppose every such $N$ commutes with $X_C$. Must there exist $\\delta>0$ such that\n\n$$F(V+s[X,V])=F(V)\\qquad\\text{for every }s\\in\\mathbb R\\text{ with }|s|<\\delta?$$",
+          "title": "Larotonda–Rey Problem 3.13 on local flatness of commutator lines (unnormalized Finsler norms)",
+          "value": "The problem asks whether commutation with every supporting matrix at a point forces a straight segment of constant Finsler norm in the commutator direction. It links the geometry of supporting faces to equality in the commutator inequality."
+        },
+        "zh": {
+          "statement": "设 $n\\ge1$，且 $F$ 是实向量空间 $\\mathfrak u_n=\\{Y\\in M_n(\\mathbb C):Y^*=-Y\\}$ 上的 Ad-不变 Finsler 范数。对于 $V,X\\in\\mathfrak u_n$，写出 $V$ 的正交谱分解 $V=i\\sum_j v_jP_j$，其中实数 $v_j$ 两两不同。令\n\n$$X_C=\\sum_{j\\ne k}P_jXP_k,\\qquad [X,V]=XV-VX.$$\n\n若斜 Hermitian 矩阵 $N$ 对应的迹泛函 $\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$ 的对偶范数为 $1$，且 $\\varphi_N(V)=F(V)$，则称 $N$ 是 $V$ 的赋范矩阵。假设每个这样的 $N$ 均与 $X_C$ 交换，是否必存在 $\\delta>0$，使得\n\n$$F(V+s[X,V])=F(V)\\qquad\\text{对每个满足 }|s|<\\delta\\text{ 的 }s\\in\\mathbb R\\text{ 成立}？$$",
+          "title": "Larotonda–Rey 问题 3.13：交换子直线的局部平坦性（未归一化 Finsler 范数）",
+          "value": "本题考察一点处的所有支撑矩阵所满足的交换关系，能否迫使交换子方向上存在 Finsler 范数恒定的直线段。这将支撑面的几何性质与交换子不等式的等号情形联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Larotonda",
+          "Iván Rey"
+        ],
+        "locator": "§3.3, Problem 3.13, printed and PDF p. 26. “Does [N, X_C] = 0 for all N norming V imply that ‖V + s[X,V]‖ = ‖V‖ in some interval |s| < δ?” The frozen formulation is the archived unnormalized ambient-matrix claim.",
+        "path": "README.md",
+        "prior_credit": "Larotonda and Rey pose the question in Problem 3.13. TrureTuring (The Omega Institute) refutes the archived unnormalized ambient-matrix claim in LarotondaReyNormingFlatnessRefutation.result, with a two-dimensional witness at a nonzero V. Its fixed theorem establishes the exact negation of claim. The archived evidence leaves the kernel-checked rank-one normalization bridge open.",
+        "revision": "540ea05d0d1388ab923864ee300a338ac220a460",
+        "sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27"
+      },
+      "state": "preparing",
+      "target_digest": "3553000b04f9af5b703b09e91603d5852e2320480016058408eafa7330242dda"
+    }
+  }
 }
