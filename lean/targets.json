@@ -24,6 +24,30 @@
           "value": "本题考察一点处的所有支撑矩阵所满足的交换关系，能否迫使交换子方向上存在 Finsler 范数恒定的直线段。这将支撑面的几何性质与交换子不等式的等号情形联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 and V=0 are included. The spectral block count is positive, a single identity block covers a scalar matrix, and s=0 satisfies the asserted equality. The strict interval admits both positive and negative steps. The rank-one scale convention is explicitly outside the archived target.",
+        "correspondence": {
+          "conclusion": "There exists a strictly positive real delta such that for every real s with absolute value less than delta the norm of V+s(XV−VX) equals F(V). The norming and spectral existence conjuncts are also part of the frozen proposition.",
+          "correspondence": "The decoded English and Chinese publication fields preserve the same conditions and direction as the frozen manuscript. Every archived definition and the claim body match the fixed upstream definitions after prefix adaptation, and spectral data fields are converted explicitly in Solution.lean.",
+          "definitions": "Definition 2.1, Remark 2.7 and Definitions 2.21 and 2.30 supply Finsler admissibility, real trace pairing, dual norm, norming matrices, spectral blocks and the codiagonal. The Lean definitions are direct counterparts.",
+          "hypotheses": "For each positive n and every admissible F, skew-Hermitian V and X, with any matching spectral decomposition, every unit norming N at V is required to commute with X_C.",
+          "reviewer": "site-review-j3GP1iCqo8bPCbmkEFosPmnkoRQ1dDfEDBRdsC3x4cM",
+          "scope": "The paper chooses rank-one normalization in Remark 2.4 and introduces the decomposition for nonzero V in Definition 2.30. The frozen text explicitly adopts the unnormalized ambient claim with V=0 included and separate existence obligations. The known refutation concerns that stated scope.",
+          "source_statement": "The final question of Problem 3.13 on page 26 is the universal norming commutation condition implying a constant norm along some open interval of the real commutator line. The frozen title and assumptions state the archived unnormalized scope."
+        },
+        "dependencies": "The mathematical source is the fixed arXiv v1 paper, especially pages 3, 4, 10, 14 and 25–26. Target imports Mathlib only. The known disproof invokes the pinned TrureTuring result after direct record conversion, with elaboration and verification reserved for the topic CI.",
+        "domains": "Positive finite dimension, square complex matrices indexed by Fin n, the real skew-adjoint subspace, an ambient real-valued function, real spectral coefficients and real step sizes. Unitary conjugation acts within the skew-adjoint subspace.",
+        "evidence": {
+          "audit_sha256": "75fab78b14053867d85fb4103c98973f817ce3871d37a8da0119d0a0dfc64414",
+          "owner_pull_request": 1,
+          "proposal_sha256": "475ede40302c56c9eb3e338104b5d241950701629eaf5d35db34171636da6c9f"
+        },
+        "nonvacuity": "Positive-dimensional skew-Hermitian spaces contain nonzero vectors and admit Finsler norms. The source Hahn-Banach existence guarantee for nonzero V and finite-dimensional spectral theorem give norming and spectral data, with unit dual functionals and the one-block identity decomposition available at zero. The target states both existence obligations explicitly.",
+        "preparer": "site-publication-540ea05d0d1388ab923864ee300a338ac220a460",
+        "reviewer": "site-review-j3GP1iCqo8bPCbmkEFosPmnkoRQ1dDfEDBRdsC3x4cM",
+        "source_sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27",
+        "target_digest": "3553000b04f9af5b703b09e91603d5852e2320480016058408eafa7330242dda"
+      },
       "source": {
         "authors": [
           "Gabriel Larotonda",
@@ -35,7 +59,7 @@
         "revision": "540ea05d0d1388ab923864ee300a338ac220a460",
         "sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3553000b04f9af5b703b09e91603d5852e2320480016058408eafa7330242dda"
     }
   }
