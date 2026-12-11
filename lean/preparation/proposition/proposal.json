@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $F$ be an Ad-invariant Finsler norm on the real vector space $\\mathfrak u_n=\\{Y\\in M_n(\\mathbb C):Y^*=-Y\\}$.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∀ F : Matrix (Fin n) (Fin n) ℂ → ℝ, LarotondaReyFlatness.IsAdInvariantFinsler F →\n    ∀ V : Matrix (Fin n) (Fin n) ℂ, V ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathfrak u_n$, require $F(Y)\\ge0$, $F(Y)=0\\iff Y=0$, $F(Y+Z)\\le F(Y)+F(Z)$, $F(rY)=rF(Y)$ for $r\\ge0$, and $F(UYU^*)=F(Y)$ for every unitary $U$.",
+      "id": "finsler",
+      "lean_fragment": "def LarotondaReyFlatness.IsAdInvariantFinsler {n : ℕ} (F : Matrix (Fin n) (Fin n) ℂ → ℝ) : Prop :=\n  F 0 = 0 ∧\n  (∀ Y, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → 0 ≤ F Y) ∧\n  (∀ Y, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → (F Y = 0 ↔ Y = 0)) ∧\n  (∀ Y Z, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → Z ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → F (Y + Z) ≤ F Y + F Z) ∧\n  (∀ (r : ℝ) Y, 0 ≤ r → Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → F (r • Y) = r * F Y) ∧\n  (∀ (U Y), U ∈ Matrix.unitaryGroup (Fin n) ℂ → Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →\n    F (U * Y * star U) = F Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$",
+      "id": "trace_pairing",
+      "lean_fragment": "def LarotondaReyFlatness.pairing {n : ℕ} (N Y : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -((Matrix.trace (N * Y)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F^*(N)=\\sup\\{\\varphi_N(Y):Y\\in\\mathfrak u_n,\\ F(Y)\\le1\\}$, without an absolute value in the supremum",
+      "id": "dual_norm",
+      "lean_fragment": "sSup {r : ℝ | ∃ Y : Matrix (Fin n) (Fin n) ℂ, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) ∧ F Y ≤ 1 ∧ r = LarotondaReyFlatness.pairing N Y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A skew-Hermitian matrix $N$ is norming for $V$ if its trace functional $\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$ has dual norm one and $\\varphi_N(V)=F(V)$.",
+      "id": "norming",
+      "lean_fragment": "N ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) ∧ LarotondaReyFlatness.dualNorm F N = 1 ∧ LarotondaReyFlatness.pairing N V = F V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$V,X\\in\\mathfrak u_n$, write an orthogonal spectral decomposition $V=i\\sum_j v_jP_j$ with distinct real $v_j$.",
+      "id": "spectral_data",
+      "lean_fragment": "structure LarotondaReyFlatness.SpectralData (n : ℕ) where\n  blocks : ℕ\n  positiveBlocks : 0 < blocks\n  value : Fin blocks → ℝ\n  projection : Fin blocks → Matrix (Fin n) (Fin n) ℂ\n  V : Matrix (Fin n) (Fin n) ℂ\n  distinct : ∀ i j, i ≠ j → value i ≠ value j\n  selfAdjointProjection : ∀ i, star (projection i) = projection i\n  idempotentProjection : ∀ i, projection i * projection i = projection i\n  orthogonalProjection : ∀ i j, i ≠ j → projection i * projection j = 0\n  nonzeroProjection : ∀ i, projection i ≠ 0\n  completeProjection : ∑ i, projection i = 1\n  decomposition : V = (Complex.I : ℂ) • ∑ i, (value i : ℂ) • projection i\n  skewV : V ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projections $P_j$ are nonzero, self-adjoint, idempotent, pairwise orthogonal, and sum to the identity.",
+      "id": "projection_conditions",
+      "lean_fragment": "selfAdjointProjection : ∀ i, star (projection i) = projection i\n  idempotentProjection : ∀ i, projection i * projection i = projection i\n  orthogonalProjection : ∀ i j, i ≠ j → projection i * projection j = 0\n  nonzeroProjection : ∀ i, projection i ≠ 0\n  completeProjection : ∑ i, projection i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$X_C=\\sum_{j\\ne k}P_jXP_k,\\qquad [X,V]=XV-VX.$$",
+      "id": "codiagonal",
+      "lean_fragment": "∑ j, ∑ k, if D.value j ≠ D.value k then D.projection j * X * D.projection k else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The frozen ambient-matrix formulation follows the archived TrureTuring claim. Its $F:M_n(\\mathbb C)\\to\\mathbb R$ is constrained only on $\\mathfrak u_n$. It includes $V=0$, requires existence of a norming matrix and spectral decomposition for every $V$, and asserts the implication for every such decomposition and every skew-Hermitian $X$.",
+      "id": "ambient_and_existence",
+      "lean_fragment": "(∃ N : Matrix (Fin n) (Fin n) ℂ, LarotondaReyFlatness.IsNorming F V N) ∧\n      (∃ D : LarotondaReyFlatness.SpectralData n, D.V = V) ∧\n      ∀ D : LarotondaReyFlatness.SpectralData n, D.V = V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose every such $N$ commutes with $X_C$. Must there exist $\\delta>0$ such that\n\n$$F(V+s[X,V])=F(V)\\qquad\\text{for every }s\\in\\mathbb R\\text{ with }|s|<\\delta?$$",
+      "id": "commutation_and_flatness",
+      "lean_fragment": "∀ X : Matrix (Fin n) (Fin n) ℂ, X ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →\n        (∀ N : Matrix (Fin n) (Fin n) ℂ, LarotondaReyFlatness.IsNorming F V N →\n          N * LarotondaReyFlatness.codiagonal D X = LarotondaReyFlatness.codiagonal D X * N) →\n        ∃ δ : ℝ, 0 < δ ∧\n          ∀ s : ℝ, |s| < δ →\n            F (V + s • (X * V - V * X)) = F V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 2.30 in the paper introduces the decomposition for nonzero $V$, and Remark 2.4 chooses the scale $F(iP)=1$ for rank-one orthogonal projections. The frozen formulation uses Definition 2.1 without imposing that scale convention.",
+      "id": "normalization_scope",
+      "lean_fragment": "∀ F : Matrix (Fin n) (Fin n) ℂ → ℝ, LarotondaReyFlatness.IsAdInvariantFinsler F →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-540ea05d0d1388ab923864ee300a338ac220a460",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the complete archived unnormalized finite-dimensional ambient-matrix formulation, with existence of unit norming matrices and spectral data and a universal local-flatness implication. The cited TrureTuring result refutes that formulation.",
+      "credit": "Gabriel Larotonda and Iván Rey posed Problem 3.13 in arXiv:2302.05957v1 (2023), page 26. TrureTuring (The Omega Institute) supplies a fixed formal refutation of the archived claim, with the rank-one normalization bridge outside that certified result.",
+      "motivation": "Problem 3.13 asks whether the commutation condition on every supporting functional at a skew-Hermitian base point forces a locally constant norm along the commutator direction, following the equality criterion in Theorem 3.11.",
+      "statement": "Let $n\\ge 1$ and let $F$ be an Ad-invariant Finsler norm on the real vector space $\\mathfrak u_n=\\{Y\\in M_n(\\mathbb C):Y^*=-Y\\}$. For $V,X\\in\\mathfrak u_n$, write an orthogonal spectral decomposition $V=i\\sum_j v_jP_j$ with distinct real $v_j$. Put\n\n$$X_C=\\sum_{j\\ne k}P_jXP_k,\\qquad [X,V]=XV-VX.$$\n\nA skew-Hermitian matrix $N$ is norming for $V$ if its trace functional $\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$ has dual norm one and $\\varphi_N(V)=F(V)$. Suppose every such $N$ commutes with $X_C$. Must there exist $\\delta>0$ such that\n\n$$F(V+s[X,V])=F(V)\\qquad\\text{for every }s\\in\\mathbb R\\text{ with }|s|<\\delta?$$",
+      "title": "Larotonda–Rey Problem 3.13 on local flatness of commutator lines (unnormalized Finsler norms)"
+    },
+    "zh": {
+      "contribution": "冻结命题完整记录档案中未归一化的有限维全矩阵空间表述，明确赋范矩阵、谱数据的存在性以及全称的局部平坦性蕴含。所引 TrureTuring 定理否证这一固定命题。",
+      "credit": "Gabriel Larotonda 与 Iván Rey 在 arXiv:2302.05957v1（2023）第 26 页提出问题 3.13。TrureTuring（The Omega Institute）提供档案命题的形式化否证，秩一归一化的形式化衔接仍属档案明确的范围边界。",
+      "motivation": "原问题 3.13 接续定理 3.11 的等号判据，询问斜 Hermitian 基点处全部赋范泛函对应的交换关系能否保证交换子方向的局部等范数直线段。",
+      "statement": "设 $n\\ge1$，且 $F$ 是实向量空间 $\\mathfrak u_n=\\{Y\\in M_n(\\mathbb C):Y^*=-Y\\}$ 上的 Ad-不变 Finsler 范数。对于 $V,X\\in\\mathfrak u_n$，写出 $V$ 的正交谱分解 $V=i\\sum_j v_jP_j$，其中实数 $v_j$ 两两不同。令\n\n$$X_C=\\sum_{j\\ne k}P_jXP_k,\\qquad [X,V]=XV-VX.$$\n\n若斜 Hermitian 矩阵 $N$ 对应的迹泛函 $\\varphi_N(Y)=-\\operatorname{Re}\\operatorname{tr}(NY)$ 的对偶范数为 $1$，且 $\\varphi_N(V)=F(V)$，则称 $N$ 是 $V$ 的赋范矩阵。假设每个这样的 $N$ 均与 $X_C$ 交换，是否必存在 $\\delta>0$，使得\n\n$$F(V+s[X,V])=F(V)\\qquad\\text{对每个满足 }|s|<\\delta\\text{ 的 }s\\in\\mathbb R\\text{ 成立}？$$",
+      "title": "Larotonda–Rey 问题 3.13：交换子直线的局部平坦性（未归一化 Finsler 范数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215153-C6CE-LarotondaReyNormingCommutationLocalFlatness",
+  "review_scope": {
+    "boundary_cases": "n=1 and V=0 are included. The spectral block count is positive, a single identity block covers a scalar matrix, and s=0 satisfies the asserted equality. The strict interval admits both positive and negative steps. The rank-one scale convention is explicitly outside the archived target.",
+    "correspondence": {
+      "conclusion": "There exists a strictly positive real delta such that for every real s with absolute value less than delta the norm of V+s(XV−VX) equals F(V). The norming and spectral existence conjuncts are also part of the frozen proposition.",
+      "correspondence": "The decoded English and Chinese publication fields preserve the same conditions and direction as the frozen manuscript. Every archived definition and the claim body match the fixed upstream definitions after prefix adaptation, and spectral data fields are converted explicitly in Solution.lean.",
+      "definitions": "Definition 2.1, Remark 2.7 and Definitions 2.21 and 2.30 supply Finsler admissibility, real trace pairing, dual norm, norming matrices, spectral blocks and the codiagonal. The Lean definitions are direct counterparts.",
+      "hypotheses": "For each positive n and every admissible F, skew-Hermitian V and X, with any matching spectral decomposition, every unit norming N at V is required to commute with X_C.",
+      "reviewer": "site-review-j3GP1iCqo8bPCbmkEFosPmnkoRQ1dDfEDBRdsC3x4cM",
+      "scope": "The paper chooses rank-one normalization in Remark 2.4 and introduces the decomposition for nonzero V in Definition 2.30. The frozen text explicitly adopts the unnormalized ambient claim with V=0 included and separate existence obligations. The known refutation concerns that stated scope.",
+      "source_statement": "The final question of Problem 3.13 on page 26 is the universal norming commutation condition implying a constant norm along some open interval of the real commutator line. The frozen title and assumptions state the archived unnormalized scope."
+    },
+    "dependencies": "The mathematical source is the fixed arXiv v1 paper, especially pages 3, 4, 10, 14 and 25–26. Target imports Mathlib only. The known disproof invokes the pinned TrureTuring result after direct record conversion, with elaboration and verification reserved for the topic CI.",
+    "domains": "Positive finite dimension, square complex matrices indexed by Fin n, the real skew-adjoint subspace, an ambient real-valued function, real spectral coefficients and real step sizes. Unitary conjugation acts within the skew-adjoint subspace.",
+    "nonvacuity": "Positive-dimensional skew-Hermitian spaces contain nonzero vectors and admit Finsler norms. The source Hahn-Banach existence guarantee for nonzero V and finite-dimensional spectral theorem give norming and spectral data, with unit dual functionals and the one-block identity decomposition available at zero. The target states both existence obligations explicitly.",
+    "preparer": "site-publication-540ea05d0d1388ab923864ee300a338ac220a460",
+    "reviewer": "site-review-j3GP1iCqo8bPCbmkEFosPmnkoRQ1dDfEDBRdsC3x4cM",
+    "source_sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27",
+    "target_digest": "3553000b04f9af5b703b09e91603d5852e2320480016058408eafa7330242dda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Larotonda",
+      "Iván Rey"
+    ],
+    "locator": "§3.3, Problem 3.13, printed and PDF p. 26. “Does [N, X_C] = 0 for all N norming V imply that ‖V + s[X,V]‖ = ‖V‖ in some interval |s| < δ?” The frozen formulation is the archived unnormalized ambient-matrix claim.",
+    "path": "README.md",
+    "prior_credit": "Larotonda and Rey pose the question in Problem 3.13. TrureTuring (The Omega Institute) refutes the archived unnormalized ambient-matrix claim in LarotondaReyNormingFlatnessRefutation.result, with a two-dimensional witness at a nonzero V. Its fixed theorem establishes the exact negation of claim. The archived evidence leaves the kernel-checked rank-one normalization bridge open.",
+    "revision": "540ea05d0d1388ab923864ee300a338ac220a460",
+    "sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27"
+  },
+  "source_digest": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27",
+  "sources": {
+    "README.md": {
+      "sha256": "61d1a92d9bd76296d84ce91ff4525a83263be3d4b52f6a0fd46ad2eb74cc3d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexConjugate\n\n/-- The real trace pairing used in the source to identify the dual of u(n). -/\ndef LarotondaReyFlatness.pairing {n : ℕ} (N Y : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -((Matrix.trace (N * Y)).re)\n\n/-- The four defining conditions of an Ad-invariant Finsler norm. -/\ndef LarotondaReyFlatness.IsAdInvariantFinsler {n : ℕ} (F : Matrix (Fin n) (Fin n) ℂ → ℝ) : Prop :=\n  F 0 = 0 ∧\n  (∀ Y, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → 0 ≤ F Y) ∧\n  (∀ Y, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → (F Y = 0 ↔ Y = 0)) ∧\n  (∀ Y Z, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → Z ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → F (Y + Z) ≤ F Y + F Z) ∧\n  (∀ (r : ℝ) Y, 0 ≤ r → Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) → F (r • Y) = r * F Y) ∧\n  (∀ (U Y), U ∈ Matrix.unitaryGroup (Fin n) ℂ → Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →\n    F (U * Y * star U) = F Y)\n\n/-- The dual norm from the source's trace-duality definition. -/\nnoncomputable def LarotondaReyFlatness.dualNorm {n : ℕ} (F : Matrix (Fin n) (Fin n) ℂ → ℝ) (N : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ Y : Matrix (Fin n) (Fin n) ℂ, Y ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) ∧ F Y ≤ 1 ∧ r = LarotondaReyFlatness.pairing N Y}\n\n/-- A matrix representing a unit norming functional of V. -/\ndef LarotondaReyFlatness.IsNorming {n : ℕ} (F : Matrix (Fin n) (Fin n) ℂ → ℝ) (V N : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  N ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) ∧ LarotondaReyFlatness.dualNorm F N = 1 ∧ LarotondaReyFlatness.pairing N V = F V\n\n/-- A finite spectral-block decomposition V = i Σ v_j P_j. -/\nstructure LarotondaReyFlatness.SpectralData (n : ℕ) where\n  blocks : ℕ\n  positiveBlocks : 0 < blocks\n  value : Fin blocks → ℝ\n  projection : Fin blocks → Matrix (Fin n) (Fin n) ℂ\n  V : Matrix (Fin n) (Fin n) ℂ\n  distinct : ∀ i j, i ≠ j → value i ≠ value j\n  selfAdjointProjection : ∀ i, star (projection i) = projection i\n  idempotentProjection : ∀ i, projection i * projection i = projection i\n  orthogonalProjection : ∀ i j, i ≠ j → projection i * projection j = 0\n  nonzeroProjection : ∀ i, projection i ≠ 0\n  completeProjection : ∑ i, projection i = 1\n  decomposition : V = (Complex.I : ℂ) • ∑ i, (value i : ℂ) • projection i\n  skewV : V ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ)\n\n/-- The source's codiagonal part X_C = Σ_{j ≠ k} P_j X P_k. -/\nnoncomputable def LarotondaReyFlatness.codiagonal {n : ℕ} (D : LarotondaReyFlatness.SpectralData n) (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  ∑ j, ∑ k, if D.value j ≠ D.value k then D.projection j * X * D.projection k else 0\n\n/-- Problem 3.13: the commutation condition for every norming N implies local\nflatness of the straight commutator line. The existential clauses record\navailability of a spectral decomposition and a unit norming matrix in the\narchived ambient formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ F : Matrix (Fin n) (Fin n) ℂ → ℝ, LarotondaReyFlatness.IsAdInvariantFinsler F →\n    ∀ V : Matrix (Fin n) (Fin n) ℂ, V ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →\n      (∃ N : Matrix (Fin n) (Fin n) ℂ, LarotondaReyFlatness.IsNorming F V N) ∧\n      (∃ D : LarotondaReyFlatness.SpectralData n, D.V = V) ∧\n      ∀ D : LarotondaReyFlatness.SpectralData n, D.V = V →\n      ∀ X : Matrix (Fin n) (Fin n) ℂ, X ∈ skewAdjoint (Matrix (Fin n) (Fin n) ℂ) →\n        (∀ N : Matrix (Fin n) (Fin n) ℂ, LarotondaReyFlatness.IsNorming F V N →\n          N * LarotondaReyFlatness.codiagonal D X = LarotondaReyFlatness.codiagonal D X * N) →\n        ∃ δ : ℝ, 0 < δ ∧\n          ∀ s : ℝ, |s| < δ →\n            F (V + s • (X * V - V * X)) = F V\n",
+    "state": "preparing",
+    "target_digest": "3553000b04f9af5b703b09e91603d5852e2320480016058408eafa7330242dda"
+  },
+  "target_id": "proposition"
+}
